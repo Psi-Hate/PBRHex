@@ -1,4 +1,4 @@
-﻿
+
 namespace PBRHex
 {
     partial class MainWindow
@@ -34,9 +34,10 @@ namespace PBRHex
             this.fileLocationMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hexEditorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fileTreeContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.folderLocationMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.decompressFSYSMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.restoreMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.removeFileMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.folderLocationMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.removeFileMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveISODialog = new System.Windows.Forms.SaveFileDialog();
             this.headerMenuStrip = new System.Windows.Forms.MenuStrip();
@@ -50,6 +51,7 @@ namespace PBRHex
             this.assemblyEditorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dexEditorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.rentalPassEditorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.ImportFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dolphinMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.panel1 = new System.Windows.Forms.Panel();
             this.messageLabel = new System.Windows.Forms.Label();
@@ -115,15 +117,8 @@ namespace PBRHex
             this.folderLocationMenuItem,
             this.fileLocationMenuItem});
             this.fileTreeContextMenu.Name = "fileTreeContextMenu";
-            this.fileTreeContextMenu.Size = new System.Drawing.Size(217, 176);
+            this.fileTreeContextMenu.Size = new System.Drawing.Size(217, 148);
             this.fileTreeContextMenu.Opening += new System.ComponentModel.CancelEventHandler(this.FileTreeContextMenu_Opening);
-            // 
-            // folderLocationMenuItem
-            // 
-            this.folderLocationMenuItem.Name = "folderLocationMenuItem";
-            this.folderLocationMenuItem.Size = new System.Drawing.Size(216, 24);
-            this.folderLocationMenuItem.Text = "Open folder location";
-            this.folderLocationMenuItem.Click += new System.EventHandler(this.OpenLocationMenuItem_Click);
             // 
             // decompressFSYSMenuItem
             // 
@@ -145,6 +140,13 @@ namespace PBRHex
             this.removeFileMenuItem.Size = new System.Drawing.Size(216, 24);
             this.removeFileMenuItem.Text = "Remove";
             this.removeFileMenuItem.Click += new System.EventHandler(this.RemoveFileMenuItem_Click);
+            // 
+            // folderLocationMenuItem
+            // 
+            this.folderLocationMenuItem.Name = "folderLocationMenuItem";
+            this.folderLocationMenuItem.Size = new System.Drawing.Size(216, 24);
+            this.folderLocationMenuItem.Text = "Open folder location";
+            this.folderLocationMenuItem.Click += new System.EventHandler(this.OpenLocationMenuItem_Click);
             // 
             // saveISODialog
             // 
@@ -212,7 +214,8 @@ namespace PBRHex
             this.stringEditorMenuItem,
             this.assemblyEditorMenuItem,
             this.dexEditorMenuItem,
-            this.rentalPassEditorToolStripMenuItem});
+            this.rentalPassEditorToolStripMenuItem,
+            this.ImportFolderToolStripMenuItem});
             this.editorsToolStripMenuItem.Name = "editorsToolStripMenuItem";
             this.editorsToolStripMenuItem.Size = new System.Drawing.Size(58, 24);
             this.editorsToolStripMenuItem.Text = "Tools";
@@ -224,7 +227,7 @@ namespace PBRHex
             this.stringEditorMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.stringEditorMenuItem.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
             this.stringEditorMenuItem.Name = "stringEditorMenuItem";
-            this.stringEditorMenuItem.Size = new System.Drawing.Size(209, 26);
+            this.stringEditorMenuItem.Size = new System.Drawing.Size(224, 26);
             this.stringEditorMenuItem.Text = "String Editor";
             this.stringEditorMenuItem.Click += new System.EventHandler(this.StringEditorMenuItem_Click);
             // 
@@ -235,7 +238,7 @@ namespace PBRHex
             this.assemblyEditorMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.assemblyEditorMenuItem.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
             this.assemblyEditorMenuItem.Name = "assemblyEditorMenuItem";
-            this.assemblyEditorMenuItem.Size = new System.Drawing.Size(209, 26);
+            this.assemblyEditorMenuItem.Size = new System.Drawing.Size(224, 26);
             this.assemblyEditorMenuItem.Text = "Assembly Editor";
             this.assemblyEditorMenuItem.Click += new System.EventHandler(this.CodeEditorMenuItem_Click);
             // 
@@ -246,7 +249,7 @@ namespace PBRHex
             this.dexEditorMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.dexEditorMenuItem.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
             this.dexEditorMenuItem.Name = "dexEditorMenuItem";
-            this.dexEditorMenuItem.Size = new System.Drawing.Size(209, 26);
+            this.dexEditorMenuItem.Size = new System.Drawing.Size(224, 26);
             this.dexEditorMenuItem.Text = "Dex Editor";
             this.dexEditorMenuItem.Click += new System.EventHandler(this.DexEditorMenuItem_Click);
             // 
@@ -257,9 +260,16 @@ namespace PBRHex
             this.rentalPassEditorToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.rentalPassEditorToolStripMenuItem.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
             this.rentalPassEditorToolStripMenuItem.Name = "rentalPassEditorToolStripMenuItem";
-            this.rentalPassEditorToolStripMenuItem.Size = new System.Drawing.Size(209, 26);
+            this.rentalPassEditorToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.rentalPassEditorToolStripMenuItem.Text = "Rental Pass Editor";
             this.rentalPassEditorToolStripMenuItem.Click += new System.EventHandler(this.RentalPassEditorMenuItem_Click);
+            // 
+            // ImportFolderToolStripMenuItem
+            // 
+            this.ImportFolderToolStripMenuItem.Name = "ImportFolderToolStripMenuItem";
+            this.ImportFolderToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.ImportFolderToolStripMenuItem.Text = "Import Folder";
+            this.ImportFolderToolStripMenuItem.Click += new System.EventHandler(this.ImportFolderToolStripMenuItem_Click);
             // 
             // dolphinMenuItem
             // 
@@ -353,6 +363,7 @@ namespace PBRHex
         private System.Windows.Forms.ToolStripMenuItem newFSYSMenuItem;
         private System.Windows.Forms.OpenFileDialog selectFilesDialog;
         private System.Windows.Forms.ToolStripMenuItem removeFileMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem ImportFolderToolStripMenuItem;
     }
 }
 

@@ -447,5 +447,62 @@ namespace PBRHex
             else
                 new PassEditor().Show();
         }
+        private void ImportFolderToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (var folderDialog = new FolderBrowserDialog())
+            {
+                folderDialog.Description = "Select the ROOT directory of your modified PBR Folder";
+
+                if (folderDialog.ShowDialog() == DialogResult.OK)
+                {
+                    string modPath= folderDialog.SelectedPath;
+
+                    // Scan all files in our modded file tree
+                    var modFiles = Directory.EnumerateFiles(modPath, "*.*", SearchOption.AllDirectories);
+
+                    foreach (string file in modFiles)
+                    {
+                        Console.WriteLine(file);
+                        // Get the relative path of the file in the modded file tree
+                        Uri modUri = new Uri(modPath.EndsWith(Path.DirectorySeparatorChar.ToString()) ? modPath : modPath + Path.DirectorySeparatorChar);
+                        Uri fileUri = new Uri(file);
+                        string relativePath = Uri.UnescapeDataString(modUri.MakeRelativeUri(fileUri).ToString().Replace('/', Path.DirectorySeparatorChar));
+
+                        // Get the corresponding path in the ISO directory
+                        string isoFilePath = Path.Combine(Program.ISODir, relativePath);
+                        if(File.Exists(isoFilePath))
+                        {
+                            // Backup the original file
+                            FileUtils.CreateBackup(new FileBuffer(isoFilePath));
+                            Console.WriteLine("Found matching file in ISO directory: " + isoFilePath);
+
+                            // Replace the original file with the modded file
+                            Console.WriteLine("Replacing " + isoFilePath);
+                            FileUtils.CopyFile(file, isoFilePath);
+                        }
+                        else
+                        {
+                            Console.WriteLine("No matching file found in ISO directory for: " + isoFilePath);
+                        }
+                    }
+
+                    if (MessageBox.Show("Import complete. Please check the console for details.\n\nDo you want to rebuild the ISO now?", "Import Files", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    {
+                        if (saveISODialog.ShowDialog() == DialogResult.OK)
+                        {
+                            try
+                            {
+                                CommandUtils.BuildISO(saveISODialog.FileName);
+                            }
+                            catch (SecurityException ex)
+                            {
+                                MessageBox.Show($"Security error.\n\nError message: {ex.Message}\n\n" +
+                                $"Details:\n\n{ex.StackTrace}");
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
